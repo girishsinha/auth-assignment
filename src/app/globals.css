@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-paper text-ink antialiased; }
+:focus-visible { outline: 3px solid #0F6B6B; outline-offset: 2px; }
