@@ -1,6 +1,6 @@
 # Sign-up and Login System: Implementation Plan
 
-Frontend developer assignment. Live link: [add your Render URL here]. Source code: [add your GitHub link here].
+Frontend developer assignment. Live link: [here](https://auth-assignment-dl4s.onrender.com/). Source code: [here](https://github.com/girishsinha/auth-assignment).
 
 ## 1. Overview
 
