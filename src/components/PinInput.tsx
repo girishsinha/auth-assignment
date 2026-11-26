@@ -1,5 +1,5 @@
-'use client';
-import { useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+"use client";
+import { useRef, type ClipboardEvent, type KeyboardEvent } from "react";
 
 type Props = {
   value: string;
@@ -13,14 +13,22 @@ type Props = {
 const LENGTH = 6;
 
 /** Six single-digit boxes: auto-advance, backspace goes back, arrow keys, and paste of a full code. */
-export default function PinInput({ value, onChange, label, disabled, invalid, autoFocus }: Props) {
+export default function PinInput({
+  value,
+  onChange,
+  label,
+  disabled,
+  invalid,
+  autoFocus,
+}: Props) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
-  const digits = Array.from({ length: LENGTH }, (_, i) => value[i] ?? '');
+  const digits = Array.from({ length: LENGTH }, (_, i) => value[i] ?? "");
 
-  const focus = (i: number) => refs.current[Math.max(0, Math.min(LENGTH - 1, i))]?.focus();
+  const focus = (i: number) =>
+    refs.current[Math.max(0, Math.min(LENGTH - 1, i))]?.focus();
 
   function handleChange(i: number, raw: string) {
-    const d = raw.replace(/\D/g, '').slice(-1);
+    const d = raw.replace(/\D/g, "").slice(-1);
     if (!d) return;
     const next = (value.slice(0, i) + d + value.slice(i + 1)).slice(0, LENGTH);
     onChange(next);
@@ -28,7 +36,7 @@ export default function PinInput({ value, onChange, label, disabled, invalid, au
   }
 
   function handleKeyDown(i: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Backspace') {
+    if (e.key === "Backspace") {
       e.preventDefault();
       if (digits[i]) {
         onChange(value.slice(0, i) + value.slice(i + 1));
@@ -37,10 +45,10 @@ export default function PinInput({ value, onChange, label, disabled, invalid, au
         onChange(value.slice(0, i - 1) + value.slice(i));
         focus(i - 1);
       }
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       focus(i - 1);
-    } else if (e.key === 'ArrowRight') {
+    } else if (e.key === "ArrowRight") {
       e.preventDefault();
       focus(i + 1);
     }
@@ -48,7 +56,10 @@ export default function PinInput({ value, onChange, label, disabled, invalid, au
 
   function handlePaste(e: ClipboardEvent<HTMLInputElement>) {
     e.preventDefault();
-    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, LENGTH);
+    const pasted = e.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, LENGTH);
     if (!pasted) return;
     onChange(pasted);
     focus(pasted.length);
@@ -75,8 +86,12 @@ export default function PinInput({ value, onChange, label, disabled, invalid, au
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
-          className={`h-14 w-full min-w-0 rounded-md border bg-white text-center text-2xl font-semibold disabled:opacity-50 ${
-            invalid ? 'border-danger' : d ? 'border-brand' : 'border-line'
+          className={`h-12 w-full min-w-0 rounded-input border text-center text-2xl font-semibold text-navy transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50 sm:w-12 ${
+            invalid
+              ? "border-danger bg-red-50"
+              : d
+                ? "border-primary bg-soft-blue"
+                : "border-border bg-surface"
           }`}
         />
       ))}

@@ -23,7 +23,7 @@ export default function LockoutTimer({ endsAt, onExpire }: { endsAt: number; onE
   }, [endsAt, onExpire]);
 
   return (
-    <div className="rounded-md border border-danger/40 bg-red-50 p-4" role="alert">
+    <div className="rounded-card border border-danger/40 bg-red-50 p-4" role="alert">
       <p className="font-medium text-danger">Too many incorrect attempts</p>
       <p className="mt-1 text-sm">Login is blocked for security. You can try again in:</p>
       <p role="timer" className="mt-2 text-3xl font-semibold tabular-nums">
