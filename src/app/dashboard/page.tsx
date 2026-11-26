@@ -29,7 +29,7 @@ export default function DashboardPage() {
           <SignedOutNotice />
         ) : (
           <>
-            <div className="rounded-card border border-border bg-surface p-6 shadow-xl sm:p-8">
+            <div className="rounded-card bg-surface p-6 shadow-xl sm:p-8">
               <h1 className="text-2xl font-semibold tracking-tight text-navy">
                 Welcome, {state.user.surname}
               </h1>
